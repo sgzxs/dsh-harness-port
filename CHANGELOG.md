@@ -2,6 +2,18 @@
 
 All notable changes to `dsh-harness-port`. This package follows semantic versioning.
 
+## Unreleased
+
+### Added
+
+- Static showcase page at `docs/index.html`, published at https://sgzxs.github.io/dsh-harness-port/ — a total–part–total narrative with midnight-navy / electric-cyan / violet / rose AI-explainer styling, scroll reveals, animated counters, an interactive Start/Pause/Resume/Cancel state-machine demo, a DSH-style tool switch, a real-screenshot carousel, and a mobile layout.
+- Original plugin icon copy for the standalone page under `docs/assets/plugin-icon.svg`, and a rendered preview at `docs/showcase-preview.png`.
+
+### Fixed
+
+- Release notes now accurately say `0.3.0-beta.1` is deprecated and removed from npm dist-tags, while its exact tarball may remain reachable because npm unpublish required an OTP that was unavailable.
+- Documented that the original GitHub repository history was moved to a private quarantine and a clean public repository was recreated at the same URL.
+
 ## 0.3.0-beta.2 — 2026-12-17
 
 Privacy replacement for `0.3.0-beta.1`.

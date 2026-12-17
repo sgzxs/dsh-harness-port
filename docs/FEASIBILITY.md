@@ -406,3 +406,13 @@ v0.2 的 `status/plan` 只是人工规划状态，用户指出“实现中却没
 - Git（已实际完成）：把裁切图与 beta.2 清理合并进新的发布根提交 `c5b7408…`（父提交仍为仓库最初的 LICENSE-only commit），删除旧 tag `v0.3.0-beta.1`、创建 `v0.3.0-beta.2`，带 lease 的 force push 替换 `main`。随后验证发现 GitHub raw CDN 仍按旧 commit URL 返回缓存旧图；因此将原仓库设为私有并改名为 `sgzxs/dsh-harness-port-history-quarantine-20261217`，在原公开 URL `sgzxs/dsh-harness-port` 重建干净公开仓库并推送同一 `main` 与 `v0.3.0-beta.2`。之后旧 commit 的 GitHub HTML/API 返回 404/422，raw URL 的短暂缓存也随后返回 404；私有隔离仓库等用户自行删除。
 - npm（已实际完成）：发布并校验 `dsh-harness-port@0.3.0-beta.2`（38 项检查、512 字节 SHA 摘要与官方 tarball 六个裁切图一致），把 `beta` 与 `latest` 均指向 beta.2。对 beta.1 执行 `npm deprecate` 成功（WITHDRAWN 警告）；尝试 `npm unpublish dsh-harness-port@0.3.0-beta.1 --force` 被 npm 以 403 拒绝：当前保存的是 granular access token 且绕过 2FA，不允许 unpublish。交互式 `npm login --auth-type=web` 后账号 `auth-and-writes` 仍要求认证器 OTP，用户无法完成该步，选择暂时保留弃用状态。**因此 npm 上 beta.1 的旧 tarball 仍可通过精确 URL 下载，尚未彻底删除；文档不得声称已从 npm 移除。**
 - 本地 `release/dsh-harness-port-0.3.0-beta.1.tgz` 与临时完整截图均删除；最终 `release` 只保留从 registry 下载核对的 beta.2 官方 tarball 与其 SHA-256（`e0a34d…` 之前的 beta.1 已移除，beta.2 为 `d7882b…` 的 SHA-256，registry 以 SHA-512 integrity/shasum 核对）。临时隔离 DSH_HOME、注册表安装验证目录与日志均已清理。
+
+## 11. 动态功能展示页（Unreleased）
+
+- 新增独立单文件 `docs/index.html`（内联 CSS/JS、零外部字体/库/图片；只引用同目录 `assets/` 下的原创图标与已裁切实拍图），部署到 GitHub Pages：<https://sgzxs.github.io/dsh-harness-port/>。GitHub repo `homepage` 与 README 顶部链接指向该页。
+- 叙事按“总—分—总”：开场主张 → 三个痛点 → 七项核心功能 Bento → 真实交互状态机演示 → 真实运行截图与实证数据 → 诚实边界 → 关闭/安装 CTA。色调为深夜蓝底、电光青/紫罗兰/玫红渐变，暖琥珀作 live 信号点缀，取 AI 解说视频常见的高对比霓虹科技语汇。
+- 动态：滚动进度条与章节导航、IntersectionObserver 渐入（44 个全部触发）、数字滚动、首屏粒子网络（随指针吸附）、旋转渐变光环/浮动信号标签、打字轮换、痛点到执行四步流程自动高亮、7 张聚光卡片、目标 Session 模式脉冲、交互式工具 Switch。均尊重 `prefers-reduced-motion`。
+- 交互状态机（明确标记为模拟、不调用真实 Agent）：默认 running，可暂停（pausing→paused）、恢复/继续（同 Session、RUN 递增）、模拟 Agent 完成当前 turn（→awaiting_review）、取消（→cancelled）、取消后重新开始、重置；同步更新 execution.json、事件日志、按钮可用性、状态节点与说明。Chrome CDP 自动点击验证：pausing/paused/running RUN#2/awaiting_review/cancelled/restart running/reset idle，全部通过。
+- 截图轮播 5 张（运行、暂停、待验收、工作台、Plugin Manager），自动切换并在 hover/focus 时暂停，可点 tab/前后箭头；工具开关演示可切换 aria-checked 与文案。复制安装命令在受限 file:// 环境会选中命令并提示 Ctrl+C。
+- 验证：Chrome 158 headless via CDP，桌面 1440×1000 `innerWidth=scrollWidth=1440` 无横向溢出，44/44 reveal，0 页面异常；390×844 移动视口下各主要区块截图目视正常、布局宽度填满屏幕；无控制台错误。发布前截图只取裁切后的公开图。`test/release.test.mjs` 增加校验：展示页本地图片引用存在、禁止外链 `<img>`、含 reduced-motion 规则与 demoWindow。
+- GitHub Git 传输一度 TLS 失败，使用 GitHub Git Data API 创建同样的 tree/commit 并 fast-forward `refs/heads/main`，返回 commit hash 与本地 `e2f1c54…` 完全一致；随后通过 Pages API 从 `main:/docs` 启用站点，等待 status built，HTTP 200 验证页面与 assets 可达。
