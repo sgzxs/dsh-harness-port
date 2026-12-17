@@ -1,0 +1,5 @@
+# Host-only bundle: mounts the adapter plugin. No client bundle is needed.
+- insert:
+    - id: harness-port
+      name: 'dsh-harness-port'
+      config: {}

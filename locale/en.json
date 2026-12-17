@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Harness port workbench",
+    "description": "Analyze a tool from another agent harness, create a DSH migration plan, and hand it to a real DSH Agent in a workspace you choose. Open Plugins → 移植工具 to add or edit a target: choose a workspace and either a new or an existing Session, then use the task card to see the responsible Agent and Start, Pause, Resume/Continue, or Cancel it. The manager also enables, disables, or deletes ported tools and tracks requested ports separately; only notebook_edit is implemented. Starting a task uses your configured model, may edit files in the selected workspace, and consumes quota. Pausing cancels the current turn and is not a process snapshot. Turning the plugin off removes its tools, UI, and scheduler but does not cancel Agents already running in their own Sessions."
+  }
+}
