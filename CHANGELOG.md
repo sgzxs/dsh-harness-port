@@ -9,8 +9,8 @@ Privacy replacement for `0.3.0-beta.1`.
 ### Security
 
 - Cropped every published screenshot to the plugin content area only. The DSH sidebar with local workspace and Session names is no longer included in repository or npm documentation images.
-- Rewrote the initial public Git history and replaced the tag/package references so the withdrawn screenshots are no longer reachable from the release tip.
-- Withdrew `0.3.0-beta.1` from npm and removed its Git tag after the screenshot exposure was reported.
+- Replaced the public GitHub repository with a clean history and tag (`v0.3.0-beta.2`); the old history was moved to a private quarantine repository so its screenshots are not public.
+- Deprecated `0.3.0-beta.1` on npm and moved both `beta` and `latest` to `0.3.0-beta.2`. npm unpublish was blocked by the available token's 2FA policy, so the old tarball may remain reachable by its exact version URL; do not use it.
 
 ### Changed
 

@@ -2,11 +2,13 @@
 
 > 把其他 agent harness 的工具变成 DSH 自己的原生能力，并让移植任务真正交给 DSH 里的 Agent 执行。
 
-当前版本：**0.3.0-beta.2（Beta）**。已在 DeepSeek Harness Desktop `0.3.0-rc.3` 中安装、热重载并完成真实 Agent 调度验证。`0.3.0-beta.1` 因公开截图包含本地 DSH 侧栏而撤回，不再分发。
+当前版本：**0.3.0-beta.2（Beta）**。已在 DeepSeek Harness Desktop `0.3.0-rc.3` 中安装、热重载并完成真实 Agent 调度验证。`0.3.0-beta.1` 因公开截图包含本地 DSH 侧栏而弃用，并已移出 `beta`/`latest` 标签；旧 tarball 仍可能通过精确版本 URL 获取，请勿使用。
 
 截图：[工作台与执行位置选择](docs/assets/workbench-dark.jpg) · [Plugin Manager 展示元数据与原创图标](docs/assets/plugin-details-beta.jpg) · [真实任务运行中](docs/assets/scheduler-running.jpg) · [已暂停](docs/assets/scheduler-paused.jpg) · [待验收/可继续](docs/assets/scheduler-awaiting-review.jpg)
 
 > 隐私边界：仓库和 npm 包中的所有截图都只保留居中的插件内容区域，**已裁去 DSH 侧栏**（本地工作区与 Session 列表）。测试会强制检查公开图片的尺寸仅为插件区域，禁止再发布包含桌面侧栏的整窗截图。
+
+**动态展示页**：[docs/index.html](docs/index.html)（[首屏预览](docs/showcase-preview.png)）— 总—分—总叙事、AI 解说视频风格色调、滚动动效与可交互的任务状态机演示。
 
 ## 核心能力
 

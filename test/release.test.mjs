@@ -134,4 +134,13 @@ test('published screenshots are cropped to plugin-only content with no local DSH
     assert.deepEqual(size, { width: 704, height: 925 }, `${name} must contain only the plugin content region`)
     assert.ok(bytes.length < 110 * 1024, `${name} is unexpectedly large`)
   }
+  const showcase = await read('docs/index.html')
+  const localImages = [...new Set([...showcase.matchAll(/(?:src|href)="(assets\/[^"#?]+)"/g)].map((match) => match[1]))]
+  assert.ok(localImages.includes('assets/plugin-icon.svg'))
+  for (const localImage of localImages) {
+    assert.equal(existsSync(new URL(`../docs/${localImage}`, import.meta.url)), true, `showcase asset missing: ${localImage}`)
+  }
+  assert.doesNotMatch(showcase, /<img\b[^>]*\bsrc="(?:https?:)?\/\//i, 'showcase images must be local sanitized files')
+  assert.match(showcase, /prefers-reduced-motion/)
+  assert.match(showcase, /id="demoWindow"/)
 })

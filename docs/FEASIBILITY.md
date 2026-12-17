@@ -398,11 +398,11 @@ v0.2 的 `status/plan` 只是人工规划状态，用户指出“实现中却没
 
 - 用 Pillow 对被发布的 6 张 JPEG 统一裁切为 `box=(620, 30, 1324, 955)`，输出 **704×925**、JPEG quality 90、optimize，重新编码去除原始元数据。新图只含插件内容区域（含插件标题/标签页、状态卡），完全不含左侧栏；裁切后已逐张视觉检查。
 - `test/release.test.mjs` 增加独立隐私回归测试：docs/assets 的图片文件名必须在白名单内，每个 JPEG 解码尺寸必须恰为 `704×925` 且小于 110 KiB；README 必须含裁切说明。发布检查从 37 项增至 **38 项**。
-- README 与 CHANGELOG 说明 beta.1 因截图泄露而撤回；beta.2 运行时代码相对 beta.1 仅 `VERSION` 字符串改变，功能不变。
+- README 与 CHANGELOG 说明 beta.1 因截图泄露而弃用；beta.2 运行时代码相对 beta.1 仅 `VERSION` 字符串改变，功能不变。
 
 ### 10.3 历史、包与版本处置
 
 - 版本升至 `0.3.0-beta.2`（package/lockfile/Host VERSION/TEST/README/CHANGELOG）；重新打包 beta.2。
-- Git：把裁切图与 beta.2 清理合并进新的发布根提交（父提交仍为仓库最初的 LICENSE-only commit），使 `main` 不再指向含旧图的历史；删除旧 tag `v0.3.0-beta.1`，创建 `v0.3.0-beta.2`，用带 lease 的 force push 更新 `main` 并原子推送新 tag/删除旧 tag。GitHub 对强推后的不可达旧对象可能有短期缓存，最终以远端 refs 与原始 URL 检查为准。
-- npm：先发布清理版 `dsh-harness-port@0.3.0-beta.2`，确认 registry/tarball 完整后执行 `npm unpublish dsh-harness-port@0.3.0-beta.1 --force` 移除含旧截图的版本，调整并核对 dist-tags。npm 对新包的后台处理可能先显示 `0.0.0-stage` 占位，待正式 version 可见后再继续。
-- 本地 `release/dsh-harness-port-0.3.0-beta.1.tgz` 与临时完整截图均删除；最终 `release` 只保留从 registry 下载核对的 beta.2 官方 tarball 与其 SHA-256。
+- Git（已实际完成）：把裁切图与 beta.2 清理合并进新的发布根提交 `c5b7408…`（父提交仍为仓库最初的 LICENSE-only commit），删除旧 tag `v0.3.0-beta.1`、创建 `v0.3.0-beta.2`，带 lease 的 force push 替换 `main`。随后验证发现 GitHub raw CDN 仍按旧 commit URL 返回缓存旧图；因此将原仓库设为私有并改名为 `sgzxs/dsh-harness-port-history-quarantine-20261217`，在原公开 URL `sgzxs/dsh-harness-port` 重建干净公开仓库并推送同一 `main` 与 `v0.3.0-beta.2`。之后旧 commit 的 GitHub HTML/API 返回 404/422，raw URL 的短暂缓存也随后返回 404；私有隔离仓库等用户自行删除。
+- npm（已实际完成）：发布并校验 `dsh-harness-port@0.3.0-beta.2`（38 项检查、512 字节 SHA 摘要与官方 tarball 六个裁切图一致），把 `beta` 与 `latest` 均指向 beta.2。对 beta.1 执行 `npm deprecate` 成功（WITHDRAWN 警告）；尝试 `npm unpublish dsh-harness-port@0.3.0-beta.1 --force` 被 npm 以 403 拒绝：当前保存的是 granular access token 且绕过 2FA，不允许 unpublish。交互式 `npm login --auth-type=web` 后账号 `auth-and-writes` 仍要求认证器 OTP，用户无法完成该步，选择暂时保留弃用状态。**因此 npm 上 beta.1 的旧 tarball 仍可通过精确 URL 下载，尚未彻底删除；文档不得声称已从 npm 移除。**
+- 本地 `release/dsh-harness-port-0.3.0-beta.1.tgz` 与临时完整截图均删除；最终 `release` 只保留从 registry 下载核对的 beta.2 官方 tarball 与其 SHA-256（`e0a34d…` 之前的 beta.1 已移除，beta.2 为 `d7882b…` 的 SHA-256，registry 以 SHA-512 integrity/shasum 核对）。临时隔离 DSH_HOME、注册表安装验证目录与日志均已清理。
