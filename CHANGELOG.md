@@ -6,13 +6,15 @@ All notable changes to `dsh-harness-port`. This package follows semantic version
 
 ### Added
 
-- Static showcase page at `docs/index.html`, published at https://sgzxs.github.io/dsh-harness-port/ — a total–part–total narrative with midnight-navy / electric-cyan / violet / rose AI-explainer styling, scroll reveals, animated counters, an interactive Start/Pause/Resume/Cancel state-machine demo, a DSH-style tool switch, a real-screenshot carousel, and a mobile layout.
+- PPT-style full-viewport showcase at `docs/index.html` (+ `showcase.css`, `deck.css`, `deck.js`), published at https://sgzxs.github.io/dsh-harness-port/ — 12 focused slides in a total–part–total narrative. One mouse-wheel gesture, arrow/Space/Page key, nav dot, internal CTA or touch swipe turns exactly one page with a direction-aware fade/scale/blur transition; each page then reveals its own content in sequence.
+- Deck features: midnight-navy / electric-cyan / violet / rose AI-explainer styling, animated counter slide, interactive four-step pipeline, seven focused feature cards across four slides, interactive Start/Pause/Resume/Cancel state-machine demo, real-screenshot carousel, deck progress counter, chapter dots and prev/next controls. Desktop pages use PowerPoint-style shrink-to-fit; tall mobile pages scroll within the active slide and swipe to turn pages.
 - Original plugin icon copy for the standalone page under `docs/assets/plugin-icon.svg`, and a rendered preview at `docs/showcase-preview.png`.
 
 ### Fixed
 
 - Release notes now accurately say `0.3.0-beta.1` is deprecated and removed from npm dist-tags, while its exact tarball may remain reachable because npm unpublish required an OTP that was unavailable.
 - Documented that the original GitHub repository history was moved to a private quarantine and a clean public repository was recreated at the same URL.
+- Replaced the original long-scroll showcase with the PPT deck (no normal page scrolling on desktop).
 
 ## 0.3.0-beta.2 — 2026-12-17
 

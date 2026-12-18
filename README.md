@@ -8,7 +8,7 @@
 
 > 隐私边界：仓库和 npm 包中的所有截图都只保留居中的插件内容区域，**已裁去 DSH 侧栏**（本地工作区与 Session 列表）。测试会强制检查公开图片的尺寸仅为插件区域，禁止再发布包含桌面侧栏的整窗截图。
 
-**动态展示页**：[在线访问](https://sgzxs.github.io/dsh-harness-port/) · [源码 docs/index.html](docs/index.html) · [首屏预览](docs/showcase-preview.png) — 总—分—总叙事、AI 解说视频风格色调、滚动动效与可交互的任务状态机演示。
+**动态展示页**：[在线访问](https://sgzxs.github.io/dsh-harness-port/) · [源码 docs/index.html](docs/index.html) · [封面预览](docs/showcase-preview.png) — 12 页全屏 PPT 式 Deck：滚轮/方向键/空格/触控一次换一页，页内元素分批入场，按总—分—总讲述问题、功能、真实运行与边界，并含可交互的任务状态机演示。
 
 ## 核心能力
 

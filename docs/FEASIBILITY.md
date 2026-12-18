@@ -409,10 +409,13 @@ v0.2 的 `status/plan` 只是人工规划状态，用户指出“实现中却没
 
 ## 11. 动态功能展示页（Unreleased）
 
-- 新增独立单文件 `docs/index.html`（内联 CSS/JS、零外部字体/库/图片；只引用同目录 `assets/` 下的原创图标与已裁切实拍图），部署到 GitHub Pages：<https://sgzxs.github.io/dsh-harness-port/>。GitHub repo `homepage` 与 README 顶部链接指向该页。
-- 叙事按“总—分—总”：开场主张 → 三个痛点 → 七项核心功能 Bento → 真实交互状态机演示 → 真实运行截图与实证数据 → 诚实边界 → 关闭/安装 CTA。色调为深夜蓝底、电光青/紫罗兰/玫红渐变，暖琥珀作 live 信号点缀，取 AI 解说视频常见的高对比霓虹科技语汇。
-- 动态：滚动进度条与章节导航、IntersectionObserver 渐入（44 个全部触发）、数字滚动、首屏粒子网络（随指针吸附）、旋转渐变光环/浮动信号标签、打字轮换、痛点到执行四步流程自动高亮、7 张聚光卡片、目标 Session 模式脉冲、交互式工具 Switch。均尊重 `prefers-reduced-motion`。
+- `docs/index.html` + `docs/showcase.css`（从原单页提取的组件语言）+ `docs/deck.css`（PPT deck 层）+ `docs/deck.js`（换页控制器），零外部字体/库；图片只引用同目录 `assets/` 的原创图标和已裁切实拍图。已部署 GitHub Pages：<https://sgzxs.github.io/dsh-harness-port/>；GitHub repo homepage 与 README 顶部链接指向该页。
+- **用户反馈修正**：原先长网页连续滚动不符合期望。v2 改为 12 页全屏 PPT 式 Deck：①封面 ②四个数字 ③三个痛点 ④四步流水线 ⑤分析+路线 ⑥目标+负责 Agent ⑦任务控制 ⑧工具+原生 UI ⑨交互演示 ⑩真实运行证据 ⑪边界 ⑫总结/安装。header 导航、CTA、右侧 12 个进度圆点、底部上下页按钮都可直接跳页。
+- 换页：`wheel` 监听 `preventDefault()`，整次手势只消费一次（阈值28、transition/inertia 期间 consumed，滚轮停260ms才解锁）；一次滚轮实测只前进1页，连续6个惯性事件仍只前进1页。键盘 ArrowDown/Right/PageDown/Space 下一页，ArrowUp/Left/PageUp 上一页，Home/End 首尾；触控左右滑/到边界后上下滑换页。方向感知 transition：离开页上移缩小模糊，新页从下移入放大变清晰（0.84s），旧页/新页前后类由 goTo 维护。非当前页 `aria-hidden` + `inert`，防误聚焦。 URL hash 用 replaceState 同步，支持直接深链进入某页。
+- 页内动效重新设计为“每次进入新页触发”：给该页 `.reveal` 清除后再按序添加 `in`，封面逐项/统计/功能卡片按各自 `--delay` 展示；数字每次进入重新 count-up；四步流水线自动高亮；粒子网络只在封面活动时运行；旋转渐变光环/浮动标签/打字轮换保留；聚光卡片跟随指针；目标 Session 模式脉冲；工具 Switch 可点。所有动态尊重 `prefers-reduced-motion`。
+- 适配：桌面 `fitActiveSlide()` 用 `inner.offsetHeight` 测量自然高度（不能用 rect，避免受父级入场缩放影响），高于可用区域时等比缩小（最小.58），并在 transition 结束时复测；1440×900 的 proof 页自动 scale(.958442)，1366×768 的 proof 缩小到约.8，demo 等也全部 fits。≤900px 移动端不缩放，active slide 可纵向滚动查看全文；修复 flex center 导致长内容顶部超出的问题（移动端 align-items:flex-start，仅 compact outro center）；dots/help 隐去，底部上下按钮保留。
 - 交互状态机（明确标记为模拟、不调用真实 Agent）：默认 running，可暂停（pausing→paused）、恢复/继续（同 Session、RUN 递增）、模拟 Agent 完成当前 turn（→awaiting_review）、取消（→cancelled）、取消后重新开始、重置；同步更新 execution.json、事件日志、按钮可用性、状态节点与说明。Chrome CDP 自动点击验证：pausing/paused/running RUN#2/awaiting_review/cancelled/restart running/reset idle，全部通过。
-- 截图轮播 5 张（运行、暂停、待验收、工作台、Plugin Manager），自动切换并在 hover/focus 时暂停，可点 tab/前后箭头；工具开关演示可切换 aria-checked 与文案。复制安装命令在受限 file:// 环境会选中命令并提示 Ctrl+C。
-- 验证：Chrome 158 headless via CDP，桌面 1440×1000 `innerWidth=scrollWidth=1440` 无横向溢出，44/44 reveal，0 页面异常；390×844 移动视口下各主要区块截图目视正常、布局宽度填满屏幕；无控制台错误。发布前截图只取裁切后的公开图。`test/release.test.mjs` 增加校验：展示页本地图片引用存在、禁止外链 `<img>`、含 reduced-motion 规则与 demoWindow。
-- GitHub Git 传输一度 TLS 失败，使用 GitHub Git Data API 创建同样的 tree/commit 并 fast-forward `refs/heads/main`，返回 commit hash 与本地 `e2f1c54…` 完全一致；随后通过 Pages API 从 `main:/docs` 启用站点，等待 status built，HTTP 200 验证页面与 assets 可达。
+- 截图轮播 5 张（运行、暂停、待验收、工作台、插件详情），只在 proof 页活动时自动切换并在 hover/focus 时暂停，可点 tab/前后箭头；实测 5s 后从 paused 自动切到 awaiting；工具开关演示可切换 aria-checked 与文案。复制安装命令在受限 file:// 环境会选中命令并提示 Ctrl+C。
+- 验证：Chrome 158 headless via CDP（真实 Input.dispatchMouseEvent wheel）：初始12 slides/12 dots/47 reveals，初始仅9个reveal激活，其余inert；一次wheel立即从top→numbers，settle count `02/12`；连续6个wheel惯性只到why；ArrowDown→pipeline、ArrowUp→why、End→get-started、Home→top；CTA→features；header nav→proof。12页逐页验证 `ALL_FIT true`、`ALL_REVEALS true`、无横向溢出、0 JS错误。1366×768 `COMPACT_ALL_FIT true`。390×844 fresh mobile：visual/body/doc/deck/active width均390，dots/help隐藏、next/prev可用，active slide scrollHeight可滚且从顶部开始，截图确认标题不再被裁切。Chrome CDP desktop/mob screenshots用于审阅，未把含私人信息的整窗图入库。
+- `test/release.test.mjs` 更新校验：展示页本地图片引用存在、禁止外链 `<img>`；`deck.css` 含 `.slide.is-active` 与 reduced-motion；`deck.js` 含 wheel监听、方向 goTo、inert；index 有12个slide section、引用 deck.css/deck.js。
+- GitHub Git 传输一度 TLS 失败，使用 GitHub Git Data API 创建同样的 tree/commit 并 fast-forward `refs/heads/main`，返回 commit hash 与本地 `e2f1c54…` 完全一致；随后通过 Pages API 从 `main:/docs` 启用站点，等待 status built，HTTP 200 验证页面与 assets 可达。PPT deck 更新也通过同一 Git Data API 提交/发布到 `main`，等待 Pages 重新构建后复核在线页面、deck 资源与 HTTP 200。
