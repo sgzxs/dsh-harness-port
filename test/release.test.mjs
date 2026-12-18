@@ -10,27 +10,9 @@ const read = (path) => readFile(new URL(path, root), 'utf8')
 const json = async (path) => JSON.parse(await read(path))
 const pkg = await json('package.json')
 
-function jpegSize(bytes) {
-  assert.equal(bytes[0], 0xff)
-  assert.equal(bytes[1], 0xd8)
-  let offset = 2
-  while (offset + 9 < bytes.length) {
-    if (bytes[offset] !== 0xff) {
-      offset += 1
-      continue
-    }
-    const marker = bytes[offset + 1]
-    if (marker >= 0xc0 && marker <= 0xc3) {
-      return { height: bytes.readUInt16BE(offset + 5), width: bytes.readUInt16BE(offset + 7) }
-    }
-    offset += 2 + bytes.readUInt16BE(offset + 2)
-  }
-  throw new Error('JPEG dimensions not found')
-}
-
 test('manifest and Host report the same release-candidate version and publish configuration', async () => {
   assert.equal(VERSION, pkg.version)
-  assert.equal(pkg.version, '0.3.0-beta.2')
+  assert.equal(pkg.version, '0.3.0-beta.3')
   assert.notEqual(pkg.private, true)
   assert.deepEqual(pkg.publishConfig, { access: 'public' })
   assert.equal(pkg.scripts['publish:beta'], 'npm publish --tag beta')
@@ -53,7 +35,7 @@ test('runtime exports, display exports, and whitelisted package files resolve to
   }
   assert.equal(pkg.exports['./icon'], './icon.svg')
   assert.equal(pkg.exports['./locale/*.json'], './locale/*.json')
-  for (const path of ['index.js', 'lib/analysis.js', 'lib/execution.js', 'lib/notebook.js', 'lib/notebook-tool.js', 'lib/client.js', 'cordis.patch.yml', 'locale/zh.json', 'locale/en.json', 'icon.svg', 'README.md', 'CHANGELOG.md', 'LICENSE', 'docs/FEASIBILITY.md']) {
+  for (const path of ['index.js', 'lib/analysis.js', 'lib/execution.js', 'lib/notebook.js', 'lib/notebook-tool.js', 'lib/client.js', 'cordis.patch.yml', 'locale/zh.json', 'locale/en.json', 'icon.svg', 'README.md', 'CHANGELOG.md', 'LICENSE', 'docs/index.html', 'docs/deck.js', 'docs/deck.css']) {
     assert.equal(existsSync(new URL(path, root)), true, `missing packaged file ${path}`)
   }
   for (const required of ['index.js', 'lib', 'cordis.patch.yml', 'locale', 'icon.svg', 'README.md', 'CHANGELOG.md', 'docs']) {
@@ -116,23 +98,14 @@ test('Client CSS remains token-only and the built factory bundle is present', as
   assert.doesNotMatch(bundle, /dsw-icon-dsh-icon-/)
 })
 
-test('published screenshots are cropped to plugin-only content with no local DSH sidebar', async () => {
-  const names = readdirSync(new URL('../docs/assets/', import.meta.url)).filter((name) => /\.(?:jpe?g|png|webp)$/i.test(name)).sort()
-  assert.deepEqual(names, [
-    'canvas-plan-expanded-dark.jpg',
-    'plugin-details-beta.jpg',
-    'scheduler-awaiting-review.jpg',
-    'scheduler-paused.jpg',
-    'scheduler-running.jpg',
-    'workbench-dark.jpg',
-  ])
-  const readme = await read('README.md')
-  assert.match(readme, /裁去 DSH 侧栏|裁掉.*侧栏|plugin-only|plugin content only/)
-  for (const name of names) {
-    const bytes = await readFile(new URL(`../docs/assets/${name}`, import.meta.url))
-    const size = jpegSize(bytes)
-    assert.deepEqual(size, { width: 704, height: 925 }, `${name} must contain only the plugin content region`)
-    assert.ok(bytes.length < 110 * 1024, `${name} is unexpectedly large`)
+test('public docs ship no internal reports, raster captures, or absolute user-home paths', async () => {
+  const assets = readdirSync(new URL('../docs/assets/', import.meta.url)).sort()
+  assert.deepEqual(assets, ['plugin-icon.svg'])
+  const docsMarkdown = readdirSync(new URL('../docs/', import.meta.url)).filter((name) => /\.md$/i.test(name))
+  assert.deepEqual(docsMarkdown, [])
+  const shippedText = await Promise.all(['README.md', 'CHANGELOG.md', 'docs/index.html', 'docs/deck.js', 'docs/deck.css', 'docs/showcase.css'].map(read))
+  for (const text of shippedText) {
+    assert.doesNotMatch(text, /[A-Z]:[\\/]+Users[\\/]+/i)
   }
   const showcase = await read('docs/index.html')
   const localImages = [...new Set([...showcase.matchAll(/(?:src|href)="(assets\/[^"#?]+)"/g)].map((match) => match[1]))]
@@ -140,7 +113,7 @@ test('published screenshots are cropped to plugin-only content with no local DSH
   for (const localImage of localImages) {
     assert.equal(existsSync(new URL(`../docs/${localImage}`, import.meta.url)), true, `showcase asset missing: ${localImage}`)
   }
-  assert.doesNotMatch(showcase, /<img\b[^>]*\bsrc="(?:https?:)?\/\//i, 'showcase images must be local sanitized files')
+  assert.doesNotMatch(showcase, /<img\b[^>]*\bsrc="(?:https?:)?\/\//i, 'showcase images must be local files')
   assert.match(showcase, /id="demoWindow"/)
   const deckCss = await read('docs/deck.css')
   const deckJs = await read('docs/deck.js')

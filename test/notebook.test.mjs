@@ -8,7 +8,7 @@ import {
   validateEditRequest,
 } from '../lib/notebook.js'
 
-const NOTEBOOK = 'C:\\Users\\PS\\.dsh\\notebook-edit-test.ipynb'
+const NOTEBOOK = 'C:\\work\\notebook-edit-test.ipynb'
 
 function baseline() {
   return {

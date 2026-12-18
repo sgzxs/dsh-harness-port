@@ -35,7 +35,7 @@
         GitHub
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
       </a>
-      <a class="header-link npm" href="https://www.npmjs.com/package/dsh-harness-port/v/0.3.0-beta.2" target="_blank" rel="noopener noreferrer">npm ↗</a>
+      <a class="header-link npm" href="https://www.npmjs.com/package/dsh-harness-port/v/0.3.0-beta.3" target="_blank" rel="noopener noreferrer">npm ↗</a>
     </div>
   </header>
 
@@ -59,7 +59,7 @@
 
       <div class="container hero-inner">
         <div class="hero-copy">
-          <div class="eyebrow reveal"><span class="live-dot"></span> DSH NATIVE PLUGIN <span style="color:#42537b">/</span> v0.3.0-beta.2</div>
+          <div class="eyebrow reveal"><span class="live-dot"></span> DSH NATIVE PLUGIN <span style="color:#42537b">/</span> v0.3.0-beta.3</div>
           <h1 class="hero-title" id="heroTitle">
             <span class="line reveal" style="--delay:1">把外部工具，</span>
             <span class="line gradient-text reveal" style="--delay:2">变成 DSH</span>
@@ -390,47 +390,41 @@
         <div class="section-head reveal">
           <div class="chapter"><span class="num">05</span> PROOF · 真实运行的回声</div>
           <h2 class="section-title">这些状态不是画出来的，<br><span class="gradient-text">是 Agent 跑出来的。</span></h2>
-          <p class="section-lede">在 DSH Desktop <span class="inline-code">0.3.0-rc.3</span> 中，用一条只读的 SchedulerSmoke 任务实际创建 DSH Agent。它被暂停、恢复、写回计划备注、进入待验收、取消，也被已有 Session 再次接管。</p>
+          <p class="section-lede">在 DSH Desktop <span class="inline-code">0.3.0-rc.3</span> 中，用一次只读验证任务实际创建 DSH Agent。它经历启动、暂停、恢复、自动待验收、取消，也被已有 Session 再次接管。</p>
         </div>
 
         <div class="proof-layout">
-          <div class="gallery glassy reveal" id="gallery" style="--delay:0">
-            <div class="gallery-top"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="window-path">docs/assets · 实拍</span><span class="gallery-label">PLUGIN-ONLY CROP</span></div>
-            <div class="shot-stage" role="group" aria-roledescription="轮播" aria-label="插件真实截图">
-              <img class="shot active" src="assets/scheduler-running.jpg" alt="真实任务运行中截图：负责人 Session Agent 与暂停取消按钮" width="704" height="925">
-              <img class="shot" src="assets/scheduler-paused.jpg" alt="真实任务已暂停截图：同一 Session，恢复和取消按钮" width="704" height="925" aria-hidden="true">
-              <img class="shot" src="assets/scheduler-awaiting-review.jpg" alt="真实任务待验收截图：Agent 已写回 smoke-ok 备注" width="704" height="925" aria-hidden="true">
-              <img class="shot" src="assets/workbench-dark.jpg" alt="Harness Port Workbench 原生深色工作台截图" width="704" height="925" aria-hidden="true">
-              <img class="shot" src="assets/plugin-details-beta.jpg" alt="DSH Plugin Manager 中插件详情、双语说明与原创图标截图" width="704" height="925" aria-hidden="true">
+          <div class="evidence-panel glassy reveal" style="--delay:0">
+            <div class="evidence-head">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>VALIDATION TRACE</span>
+              <span class="evidence-pill">REAL AGENT RUN</span>
             </div>
-            <div class="gallery-bottom">
-              <div class="shot-tabs" aria-label="选择截图">
-                <button class="shot-tab" type="button" data-shot="0" aria-pressed="true">运行中</button>
-                <button class="shot-tab" type="button" data-shot="1" aria-pressed="false">已暂停</button>
-                <button class="shot-tab" type="button" data-shot="2" aria-pressed="false">待验收</button>
-                <button class="shot-tab" type="button" data-shot="3" aria-pressed="false">工作台</button>
-                <button class="shot-tab" type="button" data-shot="4" aria-pressed="false">插件详情</button>
-              </div>
-              <div class="gallery-arrows">
-                <button class="arrow-btn" type="button" id="shotPrev" aria-label="上一张截图"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-                <button class="arrow-btn" type="button" id="shotNext" aria-label="下一张截图"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
-              </div>
+            <div class="evidence-hero">
+              <span class="evidence-kicker">TRACE / 一次只读验证</span>
+              <h3>把一次真实运行，拆成五个可核验的瞬间。</h3>
+              <p>同一个 Session 被暂停、恢复，又接住一次续作；状态由 DSH 运行时与 Agent 事件推动，而不是手写标签。</p>
             </div>
+            <ol class="evidence-steps">
+              <li><span class="ev-no">01</span><div><strong>新建 Session · Agent 接管</strong><small>sessionController.create → prompt → running</small></div><em class="ev-state ev-run">RUNNING</em></li>
+              <li><span class="ev-no">02</span><div><strong>暂停当前 turn</strong><small>cancel 请求被接受，Agent 回到 idle</small></div><em class="ev-state ev-pause">PAUSED</em></li>
+              <li><span class="ev-no">03</span><div><strong>向同一 Session 续作</strong><small>不换会话、不重做已完成步骤</small></div><em class="ev-state ev-run">RUNNING</em></li>
+              <li><span class="ev-no">04</span><div><strong>Agent 回写进度，自动待验收</strong><small>调用 port_project_update；agent/status → idle</small></div><em class="ev-state ev-review">AWAITING REVIEW</em></li>
+              <li><span class="ev-no">05</span><div><strong>取消与已有 Session 复用</strong><small>终止后保留历史，也可再次交给已有会话</small></div><em class="ev-state ev-cancel">CANCELLED</em></li>
+            </ol>
           </div>
 
           <div class="proof-copy reveal" style="--delay:1">
-            <div class="shot-caption" aria-live="polite">
-              <div class="shot-kicker" id="shotKicker">STATE 01 · RUNNING</div>
-              <h3 class="shot-title" id="shotTitle">负责 Agent 真的在跑</h3>
-              <p class="shot-desc" id="shotDesc">DSH 新建 Session 后侧栏出现真实会话；工作台显示负责 Agent、所属工作区，以及暂停/取消按钮。截图已只保留插件内容区域。</p>
-            </div>
+            <div class="proof-kicker">WHAT THE RUN PROVED</div>
+            <h3 class="proof-title">不是界面上的绿灯，<br>是事件流里的证据。</h3>
+            <p class="proof-lead">负责 Agent 在完成后实际调用 <code class="inline-code">port_project_update</code> 写回验证备注，状态才自动进入待验收。流程不等同于“成功交付”，但能证明调度链路真的在工作。</p>
             <div class="proof-stats">
               <div class="proof-stat"><strong data-count="38">38</strong><span>项自动化测试全部通过</span></div>
               <div class="proof-stat"><strong data-count="2">2</strong><span>条 Session 路径实测</span></div>
               <div class="proof-stat"><strong>9</strong><span>种执行状态闭环</span></div>
               <div class="proof-stat"><strong>1</strong><span>个完整移植工具 <code>notebook_edit</code></span></div>
             </div>
-            <div class="proof-quote"><strong>Agent 真的写回来了：</strong>只读自检结束后，它调用了 <code class="inline-code">port_project_update</code>，把计划备注写成 <code class="inline-code">smoke-ok</code>，随后状态自动变为待验收。</div>
+            <div class="proof-quote"><strong>可复现的边界：</strong>自动检查覆盖纯状态机、Host API、恢复策略和发布清单；真实 Agent 验证覆盖工作区 Session 的创建、暂停、恢复、验收、取消与复用。</div>
           </div>
         </div>
       </div>
@@ -472,7 +466,7 @@
         <p class="outro-lede reveal" style="--delay:1">安装 Harness Port Workbench，把工具范围、执行位置、负责 Agent 和验收节奏，收进同一个原生工作台。</p>
         <div class="install-box reveal" style="--delay:2">
           <span class="install-prompt" aria-hidden="true">$</span>
-          <code id="installCmd">dsh plugin --profile desktop add dsh-harness-port@0.3.0-beta.2</code>
+          <code id="installCmd">dsh plugin --profile desktop add dsh-harness-port@0.3.0-beta.3</code>
           <button class="copy-btn" id="copyInstall" type="button" aria-label="复制安装命令">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg>
             <span id="copyLabel">复制</span>
@@ -480,7 +474,7 @@
         </div>
         <div class="outro-actions reveal" style="--delay:3">
           <a class="btn btn-primary" href="https://github.com/sgzxs/dsh-harness-port" target="_blank" rel="noopener noreferrer">在 GitHub 查看源码 <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-ghost" href="https://www.npmjs.com/package/dsh-harness-port/v/0.3.0-beta.2" target="_blank" rel="noopener noreferrer">在 npm 查看包 <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-ghost" href="https://www.npmjs.com/package/dsh-harness-port/v/0.3.0-beta.3" target="_blank" rel="noopener noreferrer">在 npm 查看包 <span aria-hidden="true">↗</span></a>
         </div>
         <div class="start-steps reveal" style="--delay:4">
           <span class="start-step"><b>1</b>安装插件</span><span class="step-sep">/</span>
@@ -488,7 +482,7 @@
           <span class="start-step"><b>3</b>选择工作区与 Session</span><span class="step-sep">/</span>
           <span class="start-step"><b>4</b>开始第一次真实移植</span>
         </div>
-        <div class="outro-foot"><b>Harness Port Workbench</b> · v0.3.0-beta.2 · MIT · Built for DeepSeek Harness<br>展示页为静态演示；状态机为交互模拟，真实验证记录见 GitHub 文档。</div>
+        <div class="outro-foot"><b>Harness Port Workbench</b> · v0.3.0-beta.3 · MIT · Built for DeepSeek Harness<br>展示页为静态演示；状态机为交互模拟，真实验证记录见 README。</div>
       </div>
     </section>
   </main>

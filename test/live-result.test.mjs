@@ -4,8 +4,8 @@
  * `integration.after-live.ipynb` is the file after three live calls:
  * replace load-data -> insert markdown after intro -> delete the inserted cell.
  *
- * This test does not invoke the tool (it needs no running Host); the runtime
- * call evidence is in docs/FEASIBILITY.md.
+ * This test does not invoke the tool (it needs no running Host); the behavior
+ * is covered by the notebook and execution tests.
  */
 import assert from 'node:assert/strict'
 import fs from 'node:fs'

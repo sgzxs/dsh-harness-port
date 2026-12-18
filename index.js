@@ -38,7 +38,7 @@ import {
 export const name = 'harness-port'
 export const inject = ['tools', 'fs', 'storageDomain', 'webServer']
 
-export const VERSION = '0.3.0-beta.2'
+export const VERSION = '0.3.0-beta.3'
 const DOMAIN_NAME = 'harness_port'
 const SEED_KEY = 'seeded-v1'
 const PROJECT_STATUSES = ['planned', 'in-progress', 'verifying', 'done', 'blocked']
@@ -149,7 +149,7 @@ function defaultNotebookRecord(now = Date.now()) {
     verified: true,
     dshTools: ['notebook_edit'],
     implementation: 'notebook_edit',
-    notes: '已在本机 DSH 安装并真实调用验证；Qoder worker 版本 1.1.107-hotfix.5。',
+    notes: '已在 DSH Desktop 0.3.0-rc.3 中安装并真实调用验证；Qoder worker 版本 1.1.107-hotfix.5。',
     createdAt: now,
     updatedAt: now,
   }

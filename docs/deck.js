@@ -148,7 +148,6 @@
     }
 
     if (active.id === 'top') startParticles()
-    if (active.id === 'proof') restartShots()
 
     transitioning = !isInitial
     transitionTimer = setTimeout(() => {
@@ -519,53 +518,6 @@
   demoLogLine('Agent 已接管 · session-demo-01 · 移植 · LifecycleProbe', 'sys')
   demoLogLine('execution.state = "running" · 等待你的下一步操作', 'ok')
   renderDemo()
-
-  /* ============================================================
-     Real screenshot carousel (proof slide only)
-     ============================================================ */
-  const shots = $$('.shot')
-  const shotTabs = $$('.shot-tab')
-  const shotKicker = $('#shotKicker')
-  const shotTitle = $('#shotTitle')
-  const shotDesc = $('#shotDesc')
-  const gallery = $('#gallery')
-  const shotSlides = [
-    { kicker: 'STATE 01 · RUNNING', title: '负责 Agent 真的在跑', desc: 'DSH 新建 Session 后侧栏出现真实会话；工作台显示负责 Agent、所属工作区，以及暂停/取消按钮。截图已只保留插件内容区域。' },
-    { kicker: 'STATE 02 · PAUSED', title: '同一个 Session，随叫随续', desc: '暂停中止当前 turn，但保留绑定。点击恢复后，仍由同一个 Session 继续负责这条移植任务。' },
-    { kicker: 'STATE 03 · AWAITING REVIEW', title: '不是假进度，是 Agent 真的写回来了', desc: '只读自检结束后，Agent 实际调用 port_project_update 写入 note=smoke-ok；工作台自动进入待验收 / 可继续。' },
-    { kicker: 'PRODUCT · WORKBENCH', title: '原生工作台，把目标与状态放在一起', desc: '工作区与 Session 目标、负责 Agent、暂停/恢复/取消按钮和计划进度都在同一张任务卡里；界面沿用 DSH 原生控件、图标与主题变量。' },
-    { kicker: 'PRODUCT · PLUGIN MANAGER', title: '从列表到详情，都有名字和图标', desc: '中英双语展示元数据与原创图标，在 DSH Plugin Manager 中实际渲染；详情页可读到 README、验证方式与边界。' },
-  ]
-  let shotIndex = 0, shotTimer = null, galleryPaused = false
-  function showShot(next, reschedule = true) {
-    shotIndex = (next + shotSlides.length) % shotSlides.length
-    shots.forEach((image, index) => {
-      const activeShot = index === shotIndex
-      image.classList.toggle('active', activeShot)
-      if (activeShot) image.removeAttribute('aria-hidden'); else image.setAttribute('aria-hidden', 'true')
-    })
-    shotTabs.forEach((tab, index) => tab.setAttribute('aria-pressed', String(index === shotIndex)))
-    shotKicker.textContent = shotSlides[shotIndex].kicker
-    shotTitle.textContent = shotSlides[shotIndex].title
-    shotDesc.textContent = shotSlides[shotIndex].desc
-    if (reschedule) restartShots()
-  }
-  function restartShots() {
-    if (shotTimer) clearTimeout(shotTimer)
-    if (reduceMotion) return
-    function tick() {
-      if (slides[current].id === 'proof' && !galleryPaused && !document.hidden) showShot(shotIndex + 1, false)
-      shotTimer = setTimeout(tick, 4600)
-    }
-    shotTimer = setTimeout(tick, 4600)
-  }
-  shotTabs.forEach((tab) => tab.addEventListener('click', () => showShot(Number(tab.dataset.shot))))
-  $('#shotPrev').addEventListener('click', () => showShot(shotIndex - 1))
-  $('#shotNext').addEventListener('click', () => showShot(shotIndex + 1))
-  gallery.addEventListener('pointerenter', () => { galleryPaused = true })
-  gallery.addEventListener('pointerleave', () => { galleryPaused = false })
-  gallery.addEventListener('focusin', () => { galleryPaused = true })
-  gallery.addEventListener('focusout', () => { galleryPaused = false })
 
   /* ============================================================
      Copy install command + toast

@@ -1,8 +1,8 @@
 {
   "name": "dsh-harness-port",
-  "version": "0.3.0-beta.2",
+  "version": "0.3.0-beta.3",
   "description": "Harness Port Workbench: analyze tools from other agent harnesses, create DSH migration plans and assign them to real workspace Agents with start, pause, resume and cancel controls.",
-  "author": "PS",
+  "author": "sgzxs",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/sgzxs/dsh-harness-port.git"
